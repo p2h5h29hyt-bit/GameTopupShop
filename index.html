@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Shop - Game & Premium Top-Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121824;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            color: #00d2ff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a0aec0;
+        }
+
+        /* Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #1a2333;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00d2ff;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #00e676;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Order Form */
+        .order-section {
+            background: #1a2333;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+            border: 1px solid #2d3748;
+        }
+
+        .order-section h2 {
+            color: #00d2ff;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0aec0;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #0f1622;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #00d2ff;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+        }
+
+        /* Payment QR Area */
+        .payment-box {
+            background: #0f1622;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px dashed #00d2ff;
+        }
+
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: white;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎮 Digital Top-Up Store</h1>
+        <p>Game Items နှင့် Telegram Premium များကို ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်</p>
+    </header>
+
+    <div class="items-grid">
+        <div class="card">
+            <div class="card-icon">💎</div>
+            <h3>MLBB 284 Diamonds</h3>
+            <div class="price">14,500 MMK</div>
+            <p style="color: #a0aec0; font-size: 13px;">Instant Top-Up via Player ID</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>PUBG Mobile 325 UC</h3>
+            <div class="price">16,000 MMK</div>
+            <p style="color: #a0aec0; font-size: 13px;">Instant Top-Up via Character ID</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌟</div>
+            <h3>Telegram Premium (1 Month)</h3>
+            <div class="price">13,500 MMK</div>
+            <p style="color: #a0aec0; font-size: 13px;">Gift Link အနေဖြင့် ပို့ဆောင်ပေးမည်</p>
+        </div>
+    </div>
+
+    <div class="order-section">
+        <h2>📝 ဝယ်ယူရန် အချက်အလက်များ ဖြည့်စွက်ပါ</h2>
+        
+        <form id="topupForm">
+            <div class="form-group">
+                <label>ဝယ်ယူမည့် အမျိုးအစား ရွေးချယ်ပါ</label>
+                <select id="itemSelect" required>
+                    <option value="MLBB 284 Diamonds">MLBB 284 Diamonds - 14,500 MMK</option>
+                    <option value="PUBG Mobile 325 UC">PUBG Mobile 325 UC - 16,000 MMK</option>
+                    <option value="Telegram Premium">Telegram Premium (1 Month) - 13,500 MMK</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Game ID / Telegram Username</label>
+                <input type="text" id="userId" placeholder="ဥပမာ - 12345678 (9012) သို့မဟုတ် @username" required>
+            </div>
+
+            <div class="form-group">
+                <label>ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label>
+                <input type="tel" id="userPhone" placeholder="ဥပမာ - 09xxxxxxxxx" required>
+            </div>
+
+            <div class="payment-box">
+                <p>👇 <b>Kpay / Wave</b> ဖြင့် အောက်ပါ QR ကို Scan ဖတ်၍ ငွေလွှဲနိုင်ပါသည်</p>
+                <div class="qr-placeholder">Kpay/Wave QR</div>
+                <p style="font-size: 13px; color: #a0aec0;">ငွေလွှဲပြီးပါက "ဝယ်ယူမည်" ခလုတ်ကို နှိပ်ပါ</p>
+            </div>
+
+            <button type="button" class="btn-buy" onclick="submitOrder()">✅ ဝယ်ယူမှုကို အတည်ပြုမည်</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function submitOrder() {
+    const itemSelect = document.getElementById('itemSelect');
+    const itemName = itemSelect.value;
+    const id = document.getElementById('userId').value;
+    const phone = document.getElementById('userPhone').value;
+
+    if(id === "" || phone === "") {
+        alert("ကျေးဇူးပြု၍ အချက်အလက်များကို ပြည့်စုံစွာ ဖြည့်စွက်ပေးပါဗျာ။");
+        return;
+    }
+
+    // ⚠️ သင့်ရဲ့ Telegram ကိုယ်ပိုင် Username ကို @ မပါဘဲ ဒီနေရာမှာ ပြောင်းထည့်ပါ
+    // ဆိုင်ရှင်ဆီကို Customer က တိုက်ရိုက် စာပို့ပေးမှာ ဖြစ်ပါတယ်။
+    const MY_TELEGRAM_USERNAME = "YOUR_TELEGRAM_USERNAME"; 
+
+    // Telegram စာသားပုံစံ ပြင်ဆင်ခြင်း
+    const textMessage = `🚨 အော်ဒါအသစ် တင်ချင်လို့ပါ 🚨\n\n📦 ပစ္စည်း: ${itemName}\n🆔 ID/User: ${id}\n📞 ဖုန်းနံပါတ်: ${phone}`;
+
+    alert("🎉 အော်ဒါအချက်အလက်များ အဆင်သင့်ဖြစ်ပါပြီ။ Telegram တွင် ဆိုင်ရှင်ထံသို့ အော်ဒါပေးပို့ရန် 'OK' ကို နှိပ်ပါဗျာ။");
+    
+    // Telegram App ကို စာသားနှင့်တကွ လှမ်းဖွင့်ခိုင်းခြင်း
+    const telegramUrl = `https://t.me/${fshwyt}?text=${encodeURIComponent(textMessage)}`;
+    window.location.href = telegramUrl;
+}
+</script>
+
+</body>
+</html>
